@@ -23,6 +23,8 @@ herdr workspace create --cwd C:\dev\chessmate-12 --label issue-12
 Dans l'espace, lancer l'agent choisi (`claude`, `codex`, `gemini`, `copilot`) et lui donner le plan
 de l'issue. Attendre sa fin : `herdr agent wait <pane> --until done`.
 
+Premier envoi : `git push -u origin HEAD` (le script crée la branche sans suivi, pour éviter tout push vers main).
+
 ## Choix du modèle (provisoire, à revoir)
 
 | Tâche                                        | Modèle |
@@ -36,5 +38,5 @@ de l'issue. Attendre sa fin : `herdr agent wait <pane> --until done`.
 ```powershell
 cd C:\dev\chessmate
 git worktree remove ..\chessmate-12
-git branch -d feat/12-echiquier
+git branch -D feat/12-echiquier
 ```

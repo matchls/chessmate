@@ -13,7 +13,7 @@ $branch = "$Type/$Issue-$Slug"
 $target = Join-Path (Split-Path $repo -Parent) "chessmate-$Issue"
 
 git -C $repo fetch origin
-git -C $repo worktree add $target -b $branch origin/main
+git -C $repo worktree add $target -b $branch --no-track origin/main
 
 # Les secrets ne sont pas dans Git : on copie le .env.local du dépôt principal.
 $env = Join-Path $repo ".env.local"
