@@ -8,8 +8,9 @@ Issue → Plan simple → Feu vert de Mat → Branche → Code + tests → pnpm 
       → Fusion selon le tableau « Qui fusionne quoi »
 ```
 
-**Une seule issue à la fois**, de bout en bout, avant de passer à la suivante.
-Jamais plusieurs PR ouvertes en parallèle.
+**Plusieurs issues en parallèle, une par worktree.** Chaque issue va de bout en bout (plan, code,
+PR, fusion) dans sa propre branche et son propre worktree. Deux issues ne modifient jamais les
+mêmes fichiers en même temps ; les migrations Prisma ne tournent jamais en parallèle.
 
 ## 1. L'issue
 

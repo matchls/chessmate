@@ -21,7 +21,9 @@ entretien d'embauche**.
 
 ## Règles d'or (non négociables)
 
-1. **Une issue à la fois**, du plan jusqu'à la fusion. Jamais plusieurs PR ouvertes en parallèle.
+1. **Plusieurs issues en parallèle, une par worktree.** Chaque issue va de bout en bout, du plan à
+   la fusion, dans sa propre branche et son propre worktree. Deux issues ne modifient jamais les
+   mêmes fichiers en même temps, et les migrations Prisma ne tournent jamais en parallèle.
 2. **Plan avant code.** Présente un plan en langage simple (format dans `docs/workflow.md`) et
    attends le feu vert de Mat avant d'écrire du code.
 3. **Fusion selon le tableau « Qui fusionne quoi »** de `docs/workflow.md`. Fusion automatique
