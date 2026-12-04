@@ -123,6 +123,14 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 - **Thème** = plateau + pièces + fond, sauvegardé par joueur.
 - ⚠️ Vérifier la licence de chaque jeu de pièces et de chaque image (usage commercial).
 
+### Écran d'accueil
+
+- **Scène** : illustrations de `public/illustrations/accueil/`, choisies selon la saison et le
+  moment (`src/lib/ambiance.ts`), affichées par `LiveAmbianceBackdrop` en `object-cover` centré,
+  avec un fondu au changement (coupé si l'appareil demande moins d'animations).
+- **Texte sur l'image** : toujours sur un panneau noyer opaque (`bg-noyer`), pour un contraste
+  AA indépendant de l'illustration.
+
 ## 9. Ajouter ou modifier un composant
 
 1. Utiliser les tokens (`bg-noyer`, `text-or`, `text-success`…), **jamais de couleur en dur**
