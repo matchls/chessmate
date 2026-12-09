@@ -14,7 +14,7 @@ Les outils sont communs à tous les projets : les skills `work`, `review`, `fix`
    `package.json`, `pnpm-lock.yaml`, layouts. Si deux issues en ont besoin, on les fait l'une
    après l'autre (labels `area:*` et `migration`, que `/work` respecte).
 3. Les migrations Prisma ne tournent jamais en parallèle (une seule base Neon de dev).
-4. Les règles de fusion de `docs/workflow.md` restent inchangées. Aucun agent ne fusionne.
+4. Les règles de fusion de `docs/workflow.md` s'appliquent.
 
 ## Démarrer une issue
 

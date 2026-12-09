@@ -74,7 +74,7 @@ au déploiement (`pnpm db:deploy`, dans `vercel-build`).
 ## Workflow
 
 Une issue par tâche → plan validé → branche `feat/…` depuis `main` → PR avec `Closes #n` →
-CI (formatage, lint, types, tests, build) + relecture automatique par Claude + preview Vercel →
+CI (formatage, lint, types, tests, build) + relecture par le skill `/review` (Opus) + preview Vercel →
 fusion selon les règles de [docs/workflow.md](./docs/workflow.md). Un hook Git lance
 `pnpm check` avant chaque `git push`.
 
