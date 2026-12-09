@@ -1,0 +1,24 @@
+{
+  "team": false,
+  "allow": ["src/"],
+  "never": [
+    "src/app/api/",
+    "src/lib/auth/",
+    "src/lib/db.ts",
+    "src/lib/games/",
+    "src/generated/",
+    "src/app/connexion/",
+    "src/app/inscription/",
+    "src/app/profil/",
+    "src/app/historique/",
+    "src/components/auth/",
+    "src/hooks/use-game-save.ts",
+    "src/proxy.ts",
+    "src/middleware.ts",
+    "src/lib/coach/provider.ts",
+    "src/lib/coach/rate-limit.ts",
+    "src/lib/coach/prompt.ts",
+    "src/lib/coach/guard.ts",
+    "src/lib/coach/bench/"
+  ]
+}
