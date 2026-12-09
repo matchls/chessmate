@@ -96,6 +96,11 @@ On ne le contourne jamais (`--no-verify`) sans demande explicite de Mat.
   propre règle. `"team": true` (projet en équipe) bloque toute fusion automatique : un collègue
   approuve. C'est herdr qui fusionne, jamais un agent.
 
+`never` est plus strict que le tableau : il garde aussi pour Mat le prompt et le garde-fou du coach
+(`prompt.ts`, `guard.ts`), même si la validation des réponses du coach est en fusion automatique.
+Une liste de chemins ne protège que les fichiers qui existent : `/review` signale comme bloquant
+pour Auto tout nouvel import de `@/lib/db` ou `@/lib/auth` et toute nouvelle action `"use server"`.
+
 Quand Mat demande « fusionne la PR #12 », Claude Code vérifie d'abord `gh pr checks 12` :
 
 - tout est vert → `gh pr merge 12 --squash --delete-branch` ;
