@@ -39,11 +39,13 @@ export function LiveAmbianceBackdrop() {
 
 /** Covers its positioned parent; a new `src` fades in over the previous one. */
 export function AmbianceBackdrop({ src }: { src: string }) {
-  const [layers, setLayers] = useState([src]);
-  if (layers[layers.length - 1] !== src) {
-    setLayers([...layers.filter((layer) => layer !== src).slice(-1), src]);
+  // Keyed by a counter, not by src: an image that comes back must remount to fade in again.
+  const [layers, setLayers] = useState([{ src, id: 0 }]);
+  const top = layers[layers.length - 1];
+  if (top.src !== src) {
+    setLayers([top, { src, id: top.id + 1 }]);
   }
-  return layers.map((layer) => <FadingImage key={layer} src={layer} />);
+  return layers.map((layer) => <FadingImage key={layer.id} src={layer.src} />);
 }
 
 function FadingImage({ src }: { src: string }) {

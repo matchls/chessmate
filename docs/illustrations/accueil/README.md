@@ -4,7 +4,7 @@ Une même scène (cabinet d'étude, fenêtre gothique, deux fauteuils dans l'axe
 déclinée selon la saison, la météo et le moment de la journée.
 L'image de référence est `accueil_printemps-soleil_jour` : toutes les variantes en dérivent.
 
-L'appli sert les fichiers `.webp` (2560×1440, 400 Ko au plus). Les sources générées font
+L'appli sert les fichiers `.webp` de `public/illustrations/accueil/` (2560×1440, 400 Ko au plus). Les sources générées font
 1376×768 : elles ont été agrandies, sans gain de détail. Pour une nouvelle image, la convertir
 dans ce format sous le même nom.
 
