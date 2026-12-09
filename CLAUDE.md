@@ -58,7 +58,7 @@ entretien d'embauche**.
   le mode invité reste le fonctionnement par défaut) ; parties et Elo (`src/lib/elo.ts`,
   `src/lib/games/` : enregistrement revérifié par le serveur via `/api/games`, page `/historique`)
 - Gestionnaire de paquets : **pnpm uniquement**
-- Déploiement Vercel (preview par PR) ; CI GitHub Actions ; relecture automatique par Claude
+- Déploiement Vercel (preview par PR) ; CI GitHub Actions ; relecture par le skill `/review`
 
 ## Workflow (détails : `docs/workflow.md`)
 
@@ -70,8 +70,7 @@ Issue ready (= feu vert) → plan en commentaire → branche → code + tests �
 - Branche depuis `main` : `feat/12-…`, `fix/…`, `refactor/…`, `chore/…`, `docs/…`, `test/…`.
 - Commits Conventional Commits : `type(scope): description`.
 - PR avec le modèle `.github/pull_request_template.md`, `Closes #n` et le lien de preview Vercel.
-- Après des corrections suite au relecteur : commenter
-  `@claude vérifie que ces corrections règlent les remarques, sans rien casser`.
+- Après des corrections (`/fix`) : un nouveau `/review` vérifie qu'elles règlent les remarques.
 
 ## Commandes
 

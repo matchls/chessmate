@@ -4,7 +4,7 @@
 
 ```txt
 Issue ready (= feu vert) → Plan en commentaire → Branche → Code + tests → pnpm check
-      → PR avec « Résumé pour Mat » → CI verte + relecture automatique → corrections
+      → PR avec « Résumé pour Mat » → CI verte + /review → /fix
       → Fusion selon le tableau « Qui fusionne quoi »
 ```
 
@@ -62,18 +62,19 @@ On ne le contourne jamais (`--no-verify`) sans demande explicite de Mat.
 ## 6. La boucle avec le relecteur
 
 1. La CI se lance : formatage, lint, types, tests, build.
-2. **Un Claude relecteur** (`.github/workflows/relecture.yml`) analyse la PR depuis GitHub
-   Actions et commente sur les lignes concernées. Il utilise un **modèle différent** (Opus) de
-   celui qui écrit (Sonnet) et n'a pas vu le code s'écrire.
+2. **Un Claude relecteur** (`/review <PR>`, voir `docs/parallele.md`) relit la PR selon les
+   critères de l'issue et poste un avis `## Review round N` : verdict, puis remarques classées
+   blocker / major / minor / nit. Il tourne sur Opus et n'a pas vu le code s'écrire.
    Analogie : le plan est relu par un collègue qui n'était pas à l'établi.
-3. Claude Code lit les remarques, corrige et repousse. **Trois allers-retours maximum** :
-   au-delà, il s'arrête et prévient Mat.
-4. **Contre-vérification** : le relecteur ne relit pas une PR qu'il a déjà commentée. Après
-   chaque série de corrections, Claude Code écrit dans la PR
-   `@claude vérifie que ces corrections règlent les remarques, sans rien casser`, et attend la
-   réponse. Pas de fusion automatique sans une réponse favorable.
+3. `/fix <PR>` corrige les remarques blocker et major, répond à chacune et repousse.
+   **Trois allers-retours maximum** : au-delà, il s'arrête et prévient Mat.
+4. **Contre-vérification** : après chaque correction, un nouveau `/review` (tour suivant) dit
+   pour chaque remarque si elle est corrigée. Pas de fusion automatique sans un verdict
+   « ready to merge » sur le dernier commit.
 5. Une remarque est **« ouverte »** tant qu'elle n'est ni corrigée, ni écartée avec une raison
    écrite en réponse dans la PR.
+6. Dans herdr, l'interrupteur **Auto** lance `/review` et `/fix` tout seul ; sinon on les lance
+   depuis la vue Pull requests ou à la main.
 
 ## 7. Qui fusionne quoi
 
@@ -106,16 +107,14 @@ requêtes et donc la facture.
 
 ## Les outils de la boucle
 
-- **Relecteur** (`.github/workflows/relecture.yml`) : se lance **une seule fois par PR**, à
-  l'ouverture (ou quand elle sort du brouillon), en parallèle de la CI. Il ne se relance pas
-  quand on pousse des corrections : la contre-vérification passe par `@claude`. Il ne relit
-  pas les PR qui ne touchent que des fichiers Markdown, ni celles qu'il juge triviales.
-  Il ne valide ni ne bloque : c'est un avis, la règle de fusion reste le tableau.
+- **Relecteur** (`/review`, skill du dépôt `matchls/agent-skills`) : tourne sur le PC de Mat,
+  lancé par Auto dans herdr ou à la main. Il ne valide ni ne bloque sur GitHub : c'est un avis,
+  la règle de fusion reste le tableau.
 - **`@claude`** (`.github/workflows/claude.yml`) : écrire un commentaire contenant `@claude`
   dans une PR ou une issue, par exemple « @claude explique-moi ce fichier ». Pratique depuis le
   téléphone.
 - **Réglages Claude Code** (`.claude/settings.json`, valables pour toute session dans le dépôt) :
-  - Sonnet pour écrire, Opus pour relire en CI ; style de sortie « Proactive ».
+  - Sonnet pour écrire, Opus pour relire ; style de sortie « Proactive ».
   - Autorisé sans demander : fichiers du projet, `pnpm`, `git`, `gh`.
   - Interdit : lire les fichiers `.env`, `git push --force`, pousser sur `main`, `--no-verify`,
     `rm -rf` hors du projet.
@@ -125,7 +124,7 @@ requêtes et donc la facture.
     protections restent le hook Git, la CI et la relecture.
   - Les approbations personnelles (« ne plus demander ») vont dans `.claude/settings.local.json`,
     qui n'est pas envoyé sur GitHub.
-- Les relectures et `@claude` sont décomptés de l'abonnement Claude de Mat (secret
+- `@claude` est décompté de l'abonnement Claude de Mat (secret
   `CLAUDE_CODE_OAUTH_TOKEN`). Opus atteint plus vite les limites d'usage.
 
 ## Le dépôt
