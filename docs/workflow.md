@@ -98,8 +98,10 @@ On ne le contourne jamais (`--no-verify`) sans demande explicite de Mat.
 
 `never` est plus strict que le tableau : il garde aussi pour Mat le prompt et le garde-fou du coach
 (`prompt.ts`, `guard.ts`), même si la validation des réponses du coach est en fusion automatique.
-Une liste de chemins ne protège que les fichiers qui existent : `/review` signale comme bloquant
-pour Auto tout nouvel import de `@/lib/db` ou `@/lib/auth` et toute nouvelle action `"use server"`.
+Une liste de chemins ne protège que les fichiers qui existent : un nouveau fichier sous `src/` qui
+importe `@/lib/db` ou `@/lib/auth`, ou une nouvelle action `"use server"`, passerait. Le skill
+`/review` ne le vérifie pas encore : d'ici là, Mat ajoute ce nouveau fichier à `never` avant de
+laisser Auto fusionner la PR.
 
 Quand Mat demande « fusionne la PR #12 », Claude Code vérifie d'abord `gh pr checks 12` :
 
