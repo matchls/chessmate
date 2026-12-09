@@ -3,7 +3,7 @@
 ## Vue d'ensemble
 
 ```txt
-Issue → Plan simple → Feu vert de Mat → Branche → Code + tests → pnpm check
+Issue ready (= feu vert) → Plan en commentaire → Branche → Code + tests → pnpm check
       → PR avec « Résumé pour Mat » → CI verte + relecture automatique → corrections
       → Fusion selon le tableau « Qui fusionne quoi »
 ```
@@ -21,8 +21,9 @@ Elle est rattachée à un milestone (`V1 — MVP`, puis `V1.1`, `V2`) et porte d
 
 ## 2. Le plan, avant toute ligne de code
 
-Claude Code poste ce plan (dans la conversation ou en commentaire de l'issue) et
-**attend le feu vert** :
+Le label `ready` sur l'issue **est** le feu vert de Mat : ses critères d'acceptation sont le plan
+validé. Claude Code (lancé par `/work`, voir `docs/parallele.md`) poste ce plan en commentaire de
+l'issue, puis code sans attendre. Sans issue `ready`, il poste le plan et **attend le feu vert** :
 
 ```markdown
 ## Plan pour l'issue #12 — <titre>

@@ -24,8 +24,10 @@ entretien d'embauche**.
 1. **Plusieurs issues en parallèle, une par worktree.** Chaque issue va de bout en bout, du plan à
    la fusion, dans sa propre branche et son propre worktree. Deux issues ne modifient jamais les
    mêmes fichiers en même temps, et les migrations Prisma ne tournent jamais en parallèle.
-2. **Plan avant code.** Présente un plan en langage simple (format dans `docs/workflow.md`) et
-   attends le feu vert de Mat avant d'écrire du code.
+2. **Plan avant code.** Une issue labellisée `ready` est un plan validé : ses critères
+   d'acceptation sont le feu vert de Mat. Poste un court plan en commentaire de l'issue, puis code
+   sans attendre. Sans issue `ready`, présente un plan (format dans `docs/workflow.md`) et attends
+   le feu vert.
 3. **Fusion selon le tableau « Qui fusionne quoi »** de `docs/workflow.md`. Fusion automatique
    uniquement pour la logique entièrement testée et les écrans hors connexion, avec CI verte et
    relecture sans remarque ouverte. **Jamais de fusion sans Mat** sur la connexion, la base de
@@ -61,7 +63,7 @@ entretien d'embauche**.
 ## Workflow (détails : `docs/workflow.md`)
 
 ```txt
-Issue → plan → feu vert → branche → code + tests → pnpm check → PR (« Résumé pour Mat »)
+Issue ready (= feu vert) → plan en commentaire → branche → code + tests → pnpm check → PR (« Résumé pour Mat »)
       → CI + relecteur → corrections (3 max) → fusion selon le tableau
 ```
 

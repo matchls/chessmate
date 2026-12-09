@@ -3,8 +3,9 @@
 Analogie : chaque issue a son **établi** (un worktree = un dossier + une branche). Herdr est le
 contremaître : il affiche l'état de chaque agent (en cours, bloqué, terminé).
 
-Les outils sont communs à tous les projets : ce sont les skills du dépôt `agent-skills`
-(`work`, `review`, `fix`, `issues`, `modeles`). Ce fichier ne garde que les règles propres à ChessMate.
+Les outils sont communs à tous les projets : les skills `work`, `review`, `fix`, `issues` et
+`modeles` du dépôt `matchls/agent-skills`, liés à Claude Code par son script
+`scripts/lier-skills.ps1`. Ce fichier ne garde que les règles propres à ChessMate.
 
 ## Règles
 
@@ -23,16 +24,17 @@ Dans Claude Code, depuis `DEV\chessmate` :
 - Pour chaque issue, le skill crée `DEV\worktrees\chessmate\<n>` (branche `<type>/<n>-<slug>`,
   `.env.local` copié, `pnpm install`), puis ouvre un espace herdr `issue-<n>` avec Claude.
 - Le modèle vient du label `model:haiku|sonnet|opus` de l'issue, Sonnet par défaut.
-- L'agent va jusqu'à la PR (`Closes #<n>`), poste un commentaire de passation sur l'issue,
+- L'issue `ready` vaut feu vert (voir `CLAUDE.md`, règle 2) : l'agent poste un court plan en
+  commentaire, puis va jusqu'à la PR (`Closes #<n>`), poste un commentaire de passation sur l'issue,
   puis ferme son espace herdr. S'il est bloqué, il laisse l'espace ouvert et attend.
 
 ## Relecture et correction
 
 - `/review <PR>` relit la PR selon les critères de l'issue liée (Opus).
-- `/fix <PR>` corrige les remarques du propriétaire du dépôt et de `claude[bot]`, ignore les autres,
-  et s'arrête après 3 tours.
+- `/fix <PR>` corrige les remarques du propriétaire du dépôt (ou de l'utilisateur gh qui le lance) et de
+  `claude[bot]`, ignore les autres, et s'arrête après 3 tours.
 - Dans herdr, la vue **Pull requests** lance ces deux skills ; avec l'interrupteur **Auto**, elle
-  les lance seule sur les nouvelles PR.
+  lance seule `/review` sur les nouvelles PR et `/fix` sur les remarques de tes PR.
 
 ## Nettoyer après la fusion
 
