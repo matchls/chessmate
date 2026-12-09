@@ -85,6 +85,17 @@ On ne le contourne jamais (`--no-verify`) sans demande explicite de Mat.
 | Connexion et comptes, base de données et migrations, infra (CI, workflows, Vercel, réglages Claude Code), route `/api/coach` | **Mat, toujours.** Claude Code s'arrête et attend                                    |
 | Tout le reste                                                                                                                | Mat, sur demande explicite                                                           |
 
+**Le sélecteur Manual / Semi / Auto de herdr** applique ce tableau :
+
+- **Manual** : rien ne se lance seul.
+- **Semi** : `/review` sur les nouvelles PR, `/fix` sur les remarques des PR de Mat.
+- **Auto** : Semi, plus la fusion des PR de Mat quand le dernier `/review` dit « ready to merge » sur
+  le dernier commit, que la CI est verte, qu'il n'y a pas de conflit, que la PR ferme une issue et
+  que **tous** ses fichiers sont permis par `.claude/auto-merge.json` : sous un chemin de `allow`,
+  sous aucun chemin de `never`. Ce fichier est lu sur `main`, donc une PR ne peut pas assouplir sa
+  propre règle. `"team": true` (projet en équipe) bloque toute fusion automatique : un collègue
+  approuve. C'est herdr qui fusionne, jamais un agent.
+
 Quand Mat demande « fusionne la PR #12 », Claude Code vérifie d'abord `gh pr checks 12` :
 
 - tout est vert → `gh pr merge 12 --squash --delete-branch` ;

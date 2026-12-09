@@ -1,0 +1,14 @@
+{
+  "team": false,
+  "allow": ["src/"],
+  "never": [
+    "src/app/api/",
+    "src/lib/auth/",
+    "src/lib/db.ts",
+    "src/lib/games/",
+    "src/generated/",
+    "src/app/connexion/",
+    "src/app/inscription/",
+    "src/app/profil/"
+  ]
+}
