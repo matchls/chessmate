@@ -1,4 +1,4 @@
-# Relecture automatique : à chaque PR, un second Claude relit le changement et commente.
+# Relecture automatique : à l'ouverture de chaque PR (hors PR Markdown seule), un second Claude relit le changement et commente.
 # Il utilise le modèle Opus, différent de celui qui écrit le code (Sonnet), et n'a pas vu le
 # code s'écrire. Il ne valide ni ne bloque la PR : la décision de fusion suit docs/workflow.md.
 name: Relecture automatique
@@ -13,7 +13,7 @@ on:
     paths-ignore:
       - "**/*.md"
 
-# Si on pousse deux fois de suite sur la même PR, on annule la relecture précédente.
+# Si la PR est rouverte ou sort du brouillon pendant une relecture, on annule la précédente.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
