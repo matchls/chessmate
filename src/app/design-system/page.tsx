@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { AmbianceDemo } from "./ambiance-demo";
 import { NewGameDemo } from "./new-game-demo";
 import { ResignDemo } from "./resign-demo";
 import { Input } from "@/components/ui/input";
@@ -386,6 +387,13 @@ export default function DesignSystemPage() {
         description="Liste des coups cliquable (symboles ?! ? ?? en tokens lisibles sur parchemin) et boutons de navigation, assez grands pour le doigt."
       >
         <ReviewDemo />
+      </Section>
+
+      <Section
+        title="Ambiance de l'accueil"
+        description="Illustration plein écran selon la saison et le moment de la journée, avec fondu au changement. Le texte posé dessus va toujours sur un panneau noyer opaque."
+      >
+        <AmbianceDemo />
       </Section>
 
       <Section
