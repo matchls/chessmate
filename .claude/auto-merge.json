@@ -9,6 +9,11 @@
     "src/generated/",
     "src/app/connexion/",
     "src/app/inscription/",
-    "src/app/profil/"
+    "src/app/profil/",
+    "src/lib/coach/provider.ts",
+    "src/lib/coach/rate-limit.ts",
+    "src/lib/coach/prompt.ts",
+    "src/lib/coach/guard.ts",
+    "src/lib/coach/bench/"
   ]
 }
