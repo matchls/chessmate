@@ -118,9 +118,11 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 ## 8. Échiquier et thèmes
 
 - **Fond** : la scène de l'accueil (`LiveAmbianceBackdrop`, même saison et même moment que
-  sur `/`), floutée (`blur-md`), assombrie (`brightness-50`) et couverte d'un voile
-  `bg-noyer/70`. Le texte posé directement sur la page garde un contraste AA même sur une
-  illustration blanche ; CSS seul, pas d'image dédiée.
+  sur `/`), floutée (`blur-md`), assombrie (`brightness-25`) et couverte d'un voile
+  `bg-noyer/70`. Sur une illustration blanche (pire cas), `text-destructive` reste à ≈ 4,5:1
+  et `text-muted-foreground` à ≈ 6,5:1 (AA). `text-or` et `text-success` ne sont pas vérifiés
+  AA posés directement sur ce fond : mets-les sur une surface opaque (carte). CSS seul, pas
+  d'image dédiée.
 - **Plateau** : texture bois (cases claires et foncées), cadre plus sombre, coordonnées en or.
 - **Pièces** : style Staunton classique, lisible en petit.
 - **Thème** = plateau + pièces + fond, sauvegardé par joueur.

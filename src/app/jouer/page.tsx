@@ -12,7 +12,7 @@ export default function PlayPage() {
       {/* Home scene as a soft background; the negative inset hides the blur's faded edges. */}
       <div
         aria-hidden
-        className="absolute -inset-8 -z-10 blur-md brightness-50"
+        className="absolute -inset-8 -z-10 blur-md brightness-25"
       >
         <LiveAmbianceBackdrop />
       </div>
