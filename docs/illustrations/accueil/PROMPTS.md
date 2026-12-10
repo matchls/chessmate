@@ -42,7 +42,7 @@ light on the armchairs and the chessboard. Keep the furniture, armchairs, table,
 globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_ete-soleil_jour
+## accueil_ete-soleil_jour
 
 ```
 Change the view through the window to a bright summer day: lush deep green trees and park,
@@ -51,7 +51,7 @@ visible. Make the room light warm and bright. Candles unlit, no fire. Keep the f
 armchairs, table, chessboard, globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_ete-soleil_nuit
+## accueil_ete-soleil_nuit
 
 ```
 Change the view through the window to a warm summer night: lush green trees and park in the
@@ -62,7 +62,7 @@ Nothing bright in the center of the window behind the armchair. Keep the furnitu
 armchairs, table, chessboard, globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_ete-orage_jour
+## accueil_ete-orage_jour
 
 ```
 Change the view through the window to a summer storm during the day: dark heavy storm
@@ -73,7 +73,7 @@ armchair. Keep the furniture, armchairs, table, chessboard, globe, bookshelves, 
 and art style exactly unchanged.
 ```
 
-accueil_ete-orage_nuit
+## accueil_ete-orage_nuit
 
 ```
 Change the view through the window to a summer storm at night: black sky, heavy rain, trees
@@ -85,7 +85,7 @@ window behind the armchair. Keep the furniture, armchairs, table, chessboard, gl
 bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_automne-soleil_jour
+## accueil_automne-soleil_jour
 
 ```
 Change the view through the window to a sunny autumn day: trees with orange, red and golden
@@ -95,7 +95,7 @@ Candles unlit, no fire. Keep the furniture, armchairs, table, chessboard, globe,
 rug, framing and art style exactly unchanged.
 ```
 
-accueil_automne-soleil_nuit
+## accueil_automne-soleil_nuit
 
 ```
 Change the view through the window to a clear autumn night: trees with autumn foliage under
@@ -106,7 +106,7 @@ bright in the center of the window behind the armchair. Keep the furniture, armc
 chessboard, globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_automne-pluie_jour
+## accueil_automne-pluie_jour
 
 ```
 Change the view through the window to a rainy autumn day: grey sky, steady rain, trees with
@@ -116,7 +116,7 @@ Candles unlit, no fire. Keep the furniture, armchairs, table, chessboard, globe,
 rug, framing and art style exactly unchanged.
 ```
 
-accueil_automne-pluie_nuit
+## accueil_automne-pluie_nuit
 
 ```
 Change the view through the window to a rainy autumn night: dark sky, rain, autumn trees
@@ -126,7 +126,7 @@ light on the armchairs and the chessboard. Keep the furniture, armchairs, table,
 globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_automne-brouillard_jour
+## accueil_automne-brouillard_jour
 
 ```
 Change the view through the window to a foggy autumn morning: thick pale mist, autumn trees
@@ -135,7 +135,7 @@ pale and diffuse. Candles unlit, no fire. Keep the furniture, armchairs, table, 
 globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_automne-brouillard_nuit
+## accueil_automne-brouillard_nuit
 
 ```
 Change the view through the window to a foggy autumn night: thick mist faintly lit by a
@@ -145,7 +145,7 @@ chessboard. Keep the furniture, armchairs, table, chessboard, globe, bookshelves
 framing and art style exactly unchanged.
 ```
 
-accueil_hiver-neige_jour
+## accueil_hiver-neige_jour
 
 ```
 Change the view through the window to a snowy winter day: snow falling, white-grey sky,
@@ -155,7 +155,7 @@ Keep the furniture, armchairs, table, chessboard, globe, bookshelves, rug, frami
 style exactly unchanged.
 ```
 
-accueil_hiver-neige_nuit
+## accueil_hiver-neige_nuit
 
 Déjà générée. Correction de la lune :
 
@@ -165,7 +165,7 @@ partly hidden by the stone tracery. The center of the window behind the armchair
 the snowy sky and falling snow. Keep everything else exactly unchanged.
 ```
 
-accueil_hiver-degage_jour
+## accueil_hiver-degage_jour
 
 ```
 Change the view through the window to a clear winter day: snow-covered park, bare trees with
@@ -175,7 +175,7 @@ panes. Make the room light bright and crisp. Candles unlit, no fire. Keep the fu
 armchairs, table, chessboard, globe, bookshelves, rug, framing and art style exactly unchanged.
 ```
 
-accueil_hiver-degage_nuit
+## accueil_hiver-degage_nuit
 
 ```
 Change the view through the window to a clear winter night: snow-covered park, bare trees and
