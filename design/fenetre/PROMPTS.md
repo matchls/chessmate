@@ -1,5 +1,8 @@
 # Prompts des fenêtres du médaillon (Gemini)
 
+> Approche abandonnée : les fenêtres publiées ne viennent pas de ces prompts mais du recadrage des
+> fonds de l'accueil (`design/scripts/medaillon.py`). Gardés pour mémoire.
+
 Carré 1024×1024. Une nouvelle conversation par variante, avec `fenetre_soleil` jointe
 (toujours la référence, jamais une variante). Rien de lumineux (soleil, lune, éclair) au centre de la
 fenêtre : le professeur est placé devant.

@@ -25,7 +25,13 @@ os.makedirs(SORTIE, exist_ok=True)
 for f in sorted(glob.glob("public/illustrations/accueil/*.webp")):
     nom = os.path.basename(f).replace("accueil_", "fenetre_")
     recadre(Image.open(f).convert("RGB")).save(f"{SORTIE}/{nom}", quality=78, method=6)
-for f in sorted(glob.glob("design/professeur/coach_professeur_*.webp")):
+# Liste explicite : le dossier contient aussi des intermédiaires (_vert, _detoure).
+CALQUES = [
+    f"design/professeur/coach_professeur_{moment}_{expression}.webp"
+    for moment in ("jour", "nuit")
+    for expression in ("neutre", "reflechit", "approuve", "inquiet", "explique")
+]
+for f in CALQUES:
     im = Image.open(f).convert("RGBA")
     assert im.size == (1376, 768), (f, im.size)
     recadre(im).save(f"{SORTIE}/{os.path.basename(f)}", quality=90, method=6, exact=True)

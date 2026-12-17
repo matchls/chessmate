@@ -22,3 +22,7 @@ Le bas du cadre est le bord plat des calques (niveau de la table).
 Générés dans Gemini (une conversation par image), puis découpés sur fond vert #00FF00 :
 `design/professeur/coach_professeur_{jour|nuit}_{expression}.webp` (1376×768, pleine taille),
 `…_vert.jpg` (version sur fond vert) et `….jpg` (dans la scène).
+
+Exceptions : `nuit_explique` et `nuit_inquiet` n'ont pas de scène `….jpg` et gardent des intermédiaires
+`…_detoure.webp` (1318×736). Leurs versions vertes font 1318×736 (celle de `nuit_explique` est un `.webp`).
+`medaillon.py` ne lit que les 10 calques finaux.
