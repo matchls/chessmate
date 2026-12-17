@@ -46,6 +46,16 @@ describe("PUT /api/ambiance", () => {
     expect(update).not.toHaveBeenCalled();
   });
 
+  it("limits repeated writes per player", async () => {
+    getSession.mockResolvedValue({ user: { id: "u-limit" } });
+    for (let i = 0; i < 60; i++) await put('{"ambiance":"auto"}');
+    update.mockClear();
+    const response = await put('{"ambiance":"auto"}');
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBeTruthy();
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it("answers 503 without a database", async () => {
     delete process.env.DATABASE_URL;
     expect((await put('{"ambiance":"auto"}')).status).toBe(503);

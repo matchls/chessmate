@@ -58,8 +58,8 @@ export function AmbiancePicker() {
         </Button>
         {failed && (
           <p role="alert" className="text-destructive">
-            Choix gardé sur cet appareil, mais pas sur ton compte. Réessaie plus
-            tard.
+            Choix non enregistré sur ton compte : il sera perdu au prochain
+            chargement de la page. Réessaie plus tard.
           </p>
         )}
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
