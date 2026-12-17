@@ -9,6 +9,8 @@ export type CurrentUser = {
   email: string;
   username: string;
   elo: number;
+  /** Réglage d'ambiance enregistré ; null : jamais choisi. */
+  theme: string | null;
 };
 
 type SessionLike = {
@@ -19,6 +21,7 @@ type SessionLike = {
     username?: string | null;
     displayUsername?: string | null;
     elo?: number | null;
+    theme?: string | null;
   };
 } | null;
 
@@ -31,6 +34,7 @@ export function toCurrentUser(session: SessionLike): CurrentUser | null {
     email: user.email,
     username: user.displayUsername ?? user.username ?? user.name,
     elo: user.elo ?? 600,
+    theme: user.theme ?? null,
   };
 }
 

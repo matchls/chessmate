@@ -1,9 +1,11 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  AMBIANCE_VARIANTS,
   ambianceImage,
   chooseAmbiance,
+  parseAmbianceSetting,
   hemisphereFromTimeZone,
   type Season,
 } from "./ambiance";
@@ -78,5 +80,29 @@ describe("ambianceImage", () => {
         expect(statSync(file).size).toBeLessThanOrEqual(400 * 1024);
       }
     }
+  });
+});
+
+describe("fixed variants", () => {
+  it("offers exactly the illustrations of the folder", () => {
+    const files = readdirSync(
+      join(process.cwd(), "public/illustrations/accueil"),
+    ).filter((file) => file.endsWith(".webp"));
+    expect(
+      AMBIANCE_VARIANTS.map(({ image }) => image.split("/").pop()).sort(),
+    ).toEqual(files.sort());
+  });
+
+  it("labels a variant in French", () => {
+    expect(
+      AMBIANCE_VARIANTS.find(({ id }) => id === "hiver-neige_nuit")?.label,
+    ).toBe("Hiver, neige, nuit");
+  });
+
+  it("accepts auto and known variants only", () => {
+    expect(parseAmbianceSetting("auto")).toBe("auto");
+    expect(parseAmbianceSetting("ete-orage_jour")).toBe("ete-orage_jour");
+    expect(parseAmbianceSetting("ete-neige_jour")).toBeNull();
+    expect(parseAmbianceSetting(null)).toBeNull();
   });
 });
