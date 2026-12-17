@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LiveAmbianceBackdrop } from "@/components/home/ambiance-backdrop";
+import { AmbiancePicker } from "@/components/home/ambiance-picker";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <Link href="/jouer" className={buttonVariants({ size: "lg" })}>
           Nouvelle partie
         </Link>
+        <AmbiancePicker />
       </div>
     </main>
   );

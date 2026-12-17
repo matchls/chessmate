@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { SyncAmbiance } from "@/components/home/sync-ambiance";
 import { buttonVariants } from "@/components/ui/button";
 import { SIGN_IN_PATH } from "@/lib/auth/paths";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -27,6 +28,7 @@ export async function UserMenu() {
         <span className="text-muted-foreground"> · Elo {user.elo}</span>
       </Link>
       <SignOutButton />
+      <SyncAmbiance theme={user.theme} />
     </div>
   );
 }

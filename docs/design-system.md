@@ -133,6 +133,10 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 - **Scène** : illustrations de `public/illustrations/accueil/`, choisies selon la saison et le
   moment (`src/lib/ambiance.ts`), affichées par `LiveAmbianceBackdrop` en `object-cover` centré,
   avec un fondu au changement (coupé si l'appareil demande moins d'animations).
+- **Réglage « Ambiance »** (`AmbiancePicker`, sur l'accueil) : « Automatique » (défaut) ou une
+  variante fixe choisie sur vignette ; elle s'applique aussi au fond de `/jouer`. Gardé dans le
+  navigateur (`src/lib/ambiance-setting.ts`) et, connecté, sur le compte (`PUT /api/ambiance`,
+  colonne `User.theme`) : au chargement, le compte l'emporte sur l'appareil.
 - **Texte sur l'image** : toujours sur un panneau noyer opaque (`bg-noyer`), pour un contraste
   AA indépendant de l'illustration.
 
