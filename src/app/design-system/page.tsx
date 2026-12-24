@@ -21,6 +21,7 @@ import { ChessClock } from "@/components/chess/chess-clock";
 import { ReviewDemo } from "./review-demo";
 import { SecondChanceDemo } from "./second-chance-demo";
 import { TurnDemo } from "./turn-demo";
+import { TableDemo } from "./table-demo";
 
 /*
  * Planche du design system : affiche les vrais tokens et composants de l'appli.
@@ -327,6 +328,13 @@ export default function DesignSystemPage() {
         description="Fenêtre de réglages (niveau du bot, couleur, cadence) ouverte avant chaque partie ; pendant la partie, un résumé en lecture seule."
       >
         <NewGameDemo />
+      </Section>
+
+      <Section
+        title="Table et échiquier"
+        description="Fond de la page « Jouer » : table en noyer vue du dessus. Échiquier dans un cadre bois à filet or, cases façon marqueterie. Le texte posé sur la table va toujours sur un panneau noyer opaque."
+      >
+        <TableDemo />
       </Section>
 
       <Section

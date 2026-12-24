@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GameBoard } from "@/components/chess/game-board";
-import { LiveAmbianceBackdrop } from "@/components/home/ambiance-backdrop";
+import { TableBackdrop } from "@/components/chess/table-backdrop";
 
 export const metadata: Metadata = {
   title: "Jouer — ChessMate",
@@ -8,18 +8,15 @@ export const metadata: Metadata = {
 
 export default function PlayPage() {
   return (
-    <div className="relative isolate flex flex-1 flex-col overflow-hidden">
-      {/* Home scene as a soft background; the negative inset hides the blur's faded edges. */}
-      <div
-        aria-hidden
-        className="absolute -inset-8 -z-10 blur-md brightness-25"
-      >
-        <LiveAmbianceBackdrop />
-      </div>
-      {/* Walnut veil: page text keeps AA contrast even over a white illustration. */}
-      <div aria-hidden className="bg-noyer/70 absolute inset-0 -z-10" />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 p-4 py-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Partie</h1>
+    // --table-side: the height left under the header (h-14 and its border).
+    <div className="relative isolate flex flex-1 flex-col [--table-side:calc(100dvh-3.5rem-1px)]">
+      <TableBackdrop whole />
+      {/* Wide screens: GameBoard places itself on the table, so <main> is exactly as tall as it. */}
+      <main className="wide:relative wide:h-(--table-side) wide:max-w-none wide:flex-none wide:p-0 mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 p-4 py-8">
+        {/* Text never sits directly on the wood: AA contrast must not depend on the picture. */}
+        <h1 className="bg-noyer wide:absolute wide:top-4 wide:left-4 self-start rounded-md px-3 py-1 text-2xl font-semibold tracking-tight">
+          Partie
+        </h1>
         <GameBoard />
       </main>
     </div>

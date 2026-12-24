@@ -12,7 +12,7 @@ lisible.
 ## 1. Principes
 
 - **L'échiquier d'abord** : le plateau est toujours l'élément le plus lisible de l'écran ; le décor
-  reste en retrait (fond flouté, assombri).
+  reste en retrait.
 - **Chaleur, pas surcharge** : bois et or en accents, jamais partout.
 - **Lisibilité** : contraste WCAG AA minimum (≥ 4,5 pour le texte courant) sur tout texte.
 - **Thèmes interchangeables** : plateau, pièces et fond sont des thèmes, pour préparer les
@@ -117,13 +117,17 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 
 ## 8. Échiquier et thèmes
 
-- **Fond** : la scène de l'accueil (`LiveAmbianceBackdrop`, même saison et même moment que
-  sur `/`), floutée (`blur-md`), assombrie (`brightness-25`) et couverte d'un voile
-  `bg-noyer/70`. Sur une illustration blanche (pire cas), `text-destructive` reste à ≈ 4,5:1
-  et `text-muted-foreground` à ≈ 6,5:1 (AA). `text-or` et `text-success` ne sont pas vérifiés
-  AA posés directement sur ce fond : mets-les sur une surface opaque (carte). CSS seul, pas
-  d'image dédiée.
-- **Plateau** : texture bois (cases claires et foncées), cadre plus sombre, coordonnées en or.
+- **Fond** (`/jouer`) : table en noyer vue du dessus (`TableBackdrop`,
+  `public/illustrations/partie/table_noyer_dessus.webp`). Sur écran large (variante `wide:` :
+  format 4/3 ou plus large, au moins 1024×608), la table est entière : un carré de côté égal à la hauteur sous
+  l'en-tête, centré, avec le bois prolongé sur les côtés (même image zoomée, floutée, assombrie).
+  Le cadre de l'échiquier remplit la zone libre (28–88 % en largeur, 20–80 % en hauteur) et le
+  panneau du coach se place à droite, sans couvrir la bougie ni la tasse. Ailleurs, l'image est
+  recadrée sur la zone libre (58 % de la largeur) et reste immobile au défilement.
+- **Texte sur la table** : toujours sur un panneau noyer opaque (`bg-noyer`), pour un contraste AA
+  indépendant de l'image.
+- **Plateau** : cadre bois à filet or (`BoardFrame`), cases façon marqueterie et coordonnées en
+  tokens (`src/lib/chess/board-theme.ts` : `or-100` et `or`, veines croisées).
 - **Pièces** : style Staunton classique, lisible en petit.
 - **Thème** = plateau + pièces + fond, sauvegardé par joueur.
 - ⚠️ Vérifier la licence de chaque jeu de pièces et de chaque image (usage commercial).
@@ -134,7 +138,7 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
   moment (`src/lib/ambiance.ts`), affichées par `LiveAmbianceBackdrop` en `object-cover` centré,
   avec un fondu au changement (coupé si l'appareil demande moins d'animations).
 - **Réglage « Ambiance »** (`AmbiancePicker`, sur l'accueil) : « Automatique » (défaut) ou une
-  variante fixe choisie sur vignette ; elle s'applique aussi au fond de `/jouer`. Gardé dans le
+  variante fixe choisie sur vignette. Gardé dans le
   navigateur (`src/lib/ambiance-setting.ts`) et, connecté, sur le compte (`PUT /api/ambiance`,
   colonne `User.theme`) : au chargement, le compte l'emporte sur l'appareil.
 - **Texte sur l'image** : toujours sur un panneau noyer opaque (`bg-noyer`), pour un contraste

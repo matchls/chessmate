@@ -10,6 +10,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
+ * Landscape screens large enough to show the whole walnut table on /jouer.
+ * Below 4/3, the side panel next to the table would be too narrow.
+ */
+@custom-variant wide {
+  @media (min-aspect-ratio: 4/3) and (min-width: 64rem) and (min-height: 38rem) {
+    @slot;
+  }
+}
+
+/*
  * 1. Tokens de la marque (design system, docs : « ChessMate — Design System »).
  * Ils génèrent des classes Tailwind : bg-noyer, text-or, border-or-300, shadow-carte…
  * Gamme de nuances : 100 (très clair) → 500 (couleur de base) → 900 (très foncé).
