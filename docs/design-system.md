@@ -124,7 +124,7 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 - **Texte sur la table** : toujours sur un panneau noyer opaque (`bg-noyer`), pour un contraste AA
   indépendant de l'image.
 - **Plateau** : cadre bois à filet or (`BoardFrame`), cases façon marqueterie et coordonnées en
-  tokens (`src/lib/chess/board-theme.ts` : `or-300` et `or-700`, veines croisées).
+  tokens (`src/lib/chess/board-theme.ts` : `or-100` et `or`, veines croisées).
 - **Pièces** : style Staunton classique, lisible en petit.
 - **Thème** = plateau + pièces + fond, sauvegardé par joueur.
 - ⚠️ Vérifier la licence de chaque jeu de pièces et de chaque image (usage commercial).

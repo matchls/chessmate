@@ -14,13 +14,13 @@ const coordinate = (color: string): CSSProperties => ({
 /** react-chessboard style options; colors come from the design tokens only. */
 export const BOARD_THEME = {
   lightSquareStyle: {
-    backgroundColor: token("or-300"),
+    backgroundColor: token("or-100"),
     backgroundImage: grain(0),
   },
   darkSquareStyle: {
-    backgroundColor: token("or-700"),
+    backgroundColor: token("or"),
     backgroundImage: grain(90),
   },
   lightSquareNotationStyle: coordinate("encre"),
-  darkSquareNotationStyle: coordinate("parchemin"),
+  darkSquareNotationStyle: coordinate("encre"),
 } satisfies Record<string, CSSProperties>;
