@@ -498,13 +498,17 @@ export function GameBoard() {
 
   return (
     <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
-      <div className="mx-auto flex w-full max-w-[min(100%,600px)] flex-1 flex-col gap-3">
+      {/* Wide screens: the frame fills the table's free zone, 28-88 % wide and 20-80 % high. */}
+      <div className="wide:absolute wide:top-[calc(var(--table-side)*0.2)] wide:left-[calc(50%-var(--table-side)*0.22)] wide:mx-0 wide:w-[calc(var(--table-side)*0.6)] wide:max-w-none mx-auto flex w-full max-w-[min(100%,600px)] flex-1 flex-col gap-3">
         {clock && (
-          <ChessClock
-            label={clockLabel(topColor)}
-            remainingMs={remainingMs(clock, topColor)}
-            active={clockActive(topColor)}
-          />
+          // Out of the flow on wide screens, so the frame starts exactly at the free zone.
+          <div className="wide:absolute wide:inset-x-0 wide:bottom-full wide:mb-3">
+            <ChessClock
+              label={clockLabel(topColor)}
+              remainingMs={remainingMs(clock, topColor)}
+              active={clockActive(topColor)}
+            />
+          </div>
         )}
         <BoardFrame>
           <Chessboard
@@ -552,7 +556,8 @@ export function GameBoard() {
         </div>
       </div>
 
-      <div className="bg-noyer flex w-full flex-col gap-4 rounded-lg p-3 lg:w-80">
+      {/* Wide screens: right of the free zone, narrower if the margin is small; scrolls alone. */}
+      <div className="bg-noyer wide:absolute wide:inset-y-4 wide:right-4 wide:w-[min(20rem,calc(50%-var(--table-side)*0.38-1.5rem))] wide:overflow-y-auto flex w-full flex-col gap-4 rounded-lg p-3 lg:w-80">
         <TurnIndicator
           indicator={turnIndicator({
             status,

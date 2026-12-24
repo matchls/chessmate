@@ -118,9 +118,12 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 ## 8. Échiquier et thèmes
 
 - **Fond** (`/jouer`) : table en noyer vue du dessus (`TableBackdrop`,
-  `public/illustrations/partie/table_noyer_dessus.webp`), à la taille de l'écran et immobile au
-  défilement. En portrait, le recadrage vise la zone libre (58 % de la largeur) ; à partir de `xl`,
-  le contenu commence à 28 % de la largeur pour poser l'échiquier dans cette zone.
+  `public/illustrations/partie/table_noyer_dessus.webp`). Sur écran large (variante `wide:` :
+  paysage, au moins 1024×576), la table est entière : un carré de côté égal à la hauteur sous
+  l'en-tête, centré, avec le bois prolongé sur les côtés (même image zoomée, floutée, assombrie).
+  Le cadre de l'échiquier remplit la zone libre (28–88 % en largeur, 20–80 % en hauteur) et le
+  panneau du coach se place à droite, sans couvrir la bougie ni la tasse. Ailleurs, l'image est
+  recadrée sur la zone libre (58 % de la largeur) et reste immobile au défilement.
 - **Texte sur la table** : toujours sur un panneau noyer opaque (`bg-noyer`), pour un contraste AA
   indépendant de l'image.
 - **Plateau** : cadre bois à filet or (`BoardFrame`), cases façon marqueterie et coordonnées en

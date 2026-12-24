@@ -7,6 +7,13 @@
  * Le variant `dark:` ne s'active donc que si on ajoute la classe `.dark`, ce qu'on ne fait pas :
  * il ne suit plus le réglage de l'appareil.
  */
+/* Landscape screens large enough to show the whole walnut table on /jouer. */
+@custom-variant wide {
+  @media (orientation: landscape) and (min-width: 64rem) and (min-height: 36rem) {
+    @slot;
+  }
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
