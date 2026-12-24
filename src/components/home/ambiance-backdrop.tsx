@@ -6,7 +6,12 @@ import {
   ambianceImage,
   chooseAmbiance,
   hemisphereFromTimeZone,
+  variantImage,
 } from "@/lib/ambiance";
+import {
+  readAmbianceSetting,
+  subscribeAmbianceSetting,
+} from "@/lib/ambiance-setting";
 import { cn } from "@/lib/utils";
 
 const REFRESH_MS = 60_000;
@@ -15,13 +20,17 @@ function subscribe(onChange: () => void) {
   const timer = setInterval(onChange, REFRESH_MS);
   // Timers are slowed down in hidden tabs: check again as soon as the screen is back.
   document.addEventListener("visibilitychange", onChange);
+  const unsubscribe = subscribeAmbianceSetting(onChange);
   return () => {
+    unsubscribe();
     clearInterval(timer);
     document.removeEventListener("visibilitychange", onChange);
   };
 }
 
 function currentImage() {
+  const setting = readAmbianceSetting();
+  if (setting !== "auto") return variantImage(setting);
   const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
   return ambianceImage(
     chooseAmbiance(new Date(), hemisphereFromTimeZone(timeZone)),
@@ -31,7 +40,7 @@ function currentImage() {
 /* The server does not know the visitor's time: nothing is drawn before the browser takes over. */
 const serverImage = () => null;
 
-/** Illustration matching the visitor's season and time of day, kept up to date. */
+/** The player's fixed illustration, or the one matching their season and time of day. */
 export function LiveAmbianceBackdrop() {
   const src = useSyncExternalStore(subscribe, currentImage, serverImage);
   return src ? <AmbianceBackdrop src={src} /> : null;

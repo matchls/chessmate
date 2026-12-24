@@ -46,6 +46,7 @@ describe("session côté serveur", () => {
       email: "mat@example.com",
       username: "Mat_75",
       elo: 640,
+      theme: null,
     });
   });
 
@@ -66,7 +67,13 @@ describe("session côté serveur", () => {
   it("valeurs par défaut : pseudo = nom, Elo 600", () => {
     expect(
       toCurrentUser({ user: { id: "u2", email: "a@b.c", name: "ana" } }),
-    ).toEqual({ id: "u2", email: "a@b.c", username: "ana", elo: 600 });
+    ).toEqual({
+      id: "u2",
+      email: "a@b.c",
+      username: "ana",
+      elo: 600,
+      theme: null,
+    });
   });
 });
 

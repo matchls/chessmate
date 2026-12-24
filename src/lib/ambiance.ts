@@ -51,3 +51,62 @@ export function ambianceImage({ season, moment }: Ambiance): string {
   const weather = season === "hiver" ? "degage" : "soleil";
   return `/illustrations/accueil/accueil_${season}-${weather}_${moment}.webp`;
 }
+
+/* Weather variants drawn for each season (see public/illustrations/accueil). */
+const SEASON_WEATHERS = {
+  printemps: ["soleil", "pluie"],
+  ete: ["soleil", "orage"],
+  automne: ["soleil", "pluie", "brouillard"],
+  hiver: ["degage", "neige"],
+} as const satisfies Record<Season, readonly string[]>;
+
+const SEASON_LABELS: Record<Season, string> = {
+  printemps: "Printemps",
+  ete: "Été",
+  automne: "Automne",
+  hiver: "Hiver",
+};
+
+const WEATHER_LABELS = {
+  soleil: "soleil",
+  degage: "ciel dégagé",
+  pluie: "pluie",
+  orage: "orage",
+  brouillard: "brouillard",
+  neige: "neige",
+};
+
+type Weather = keyof typeof WEATHER_LABELS;
+export type VariantId = `${Season}-${Weather}_${Moment}`;
+
+export const AMBIANCE_VARIANTS = (
+  Object.keys(SEASON_WEATHERS) as Season[]
+).flatMap((season) =>
+  SEASON_WEATHERS[season].flatMap((weather) =>
+    (["jour", "nuit"] as const).map((moment) => {
+      const id: VariantId = `${season}-${weather}_${moment}`;
+      return {
+        id,
+        label: `${SEASON_LABELS[season]}, ${WEATHER_LABELS[weather]}, ${moment}`,
+        image: variantImage(id),
+      };
+    }),
+  ),
+);
+
+export function variantImage(id: VariantId): string {
+  return `/illustrations/accueil/accueil_${id}.webp`;
+}
+
+/** The player's choice: follow season and time of day, or one fixed variant. */
+export type AmbianceSetting = "auto" | VariantId;
+
+export const AMBIANCE_SETTINGS: AmbianceSetting[] = [
+  "auto",
+  ...AMBIANCE_VARIANTS.map((variant) => variant.id),
+];
+
+/** null for anything unknown (nothing saved, or a variant that no longer exists). */
+export function parseAmbianceSetting(value: unknown): AmbianceSetting | null {
+  return AMBIANCE_SETTINGS.find((setting) => setting === value) ?? null;
+}
