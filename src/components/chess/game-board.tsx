@@ -563,7 +563,7 @@ export function GameBoard() {
           })}
         />
 
-        {reviewBar("wide:flex hidden")}
+        {reviewBar("wide:sticky wide:top-0 wide:z-10 wide:flex hidden")}
 
         <GameSaveNotice state={saveState} />
 

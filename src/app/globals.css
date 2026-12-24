@@ -14,7 +14,7 @@
  * Below 4/3, the side panel next to the table would be too narrow.
  */
 @custom-variant wide {
-  @media (min-aspect-ratio: 4/3) and (min-width: 64rem) and (min-height: 36rem) {
+  @media (min-aspect-ratio: 4/3) and (min-width: 64rem) and (min-height: 38rem) {
     @slot;
   }
 }
