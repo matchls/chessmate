@@ -23,6 +23,8 @@ import { TurnIndicator } from "@/components/chess/turn-indicator";
 import { SecondChanceOffer } from "@/components/chess/second-chance-offer";
 import { ReviewControls } from "@/components/chess/review-controls";
 import { ChessClock } from "@/components/chess/chess-clock";
+import { BoardFrame } from "@/components/chess/board-frame";
+import { BOARD_THEME } from "@/lib/chess/board-theme";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCoach } from "@/hooks/use-coach";
@@ -91,8 +93,6 @@ import {
   mergeSquareStyles,
 } from "@/lib/coach/overlay";
 
-const LIGHT_SQUARE: CSSProperties = { backgroundColor: "#f0d9b5" };
-const DARK_SQUARE: CSSProperties = { backgroundColor: "#b58863" };
 const SELECTED: CSSProperties = { backgroundColor: "rgba(255, 213, 0, 0.5)" };
 const LAST_MOVE: CSSProperties = { backgroundColor: "rgba(255, 213, 0, 0.3)" };
 const CHECK: CSSProperties = {
@@ -506,21 +506,23 @@ export function GameBoard() {
             active={clockActive(topColor)}
           />
         )}
-        <Chessboard
-          options={{
-            id: "chessmate-board",
-            position: displayed.fen(),
-            boardOrientation: orientation,
-            lightSquareStyle: LIGHT_SQUARE,
-            darkSquareStyle: DARK_SQUARE,
-            squareStyles: mergeSquareStyles(squareStyles, coachHighlights),
-            arrows: coachBoardArrows,
-            allowDrawingArrows: false,
-            canDragPiece: ({ piece }) => canPlay && piece.pieceType[0] === turn,
-            onPieceDrop: handlePieceDrop,
-            onSquareClick: handleSquareClick,
-          }}
-        />
+        <BoardFrame>
+          <Chessboard
+            options={{
+              id: "chessmate-board",
+              position: displayed.fen(),
+              boardOrientation: orientation,
+              ...BOARD_THEME,
+              squareStyles: mergeSquareStyles(squareStyles, coachHighlights),
+              arrows: coachBoardArrows,
+              allowDrawingArrows: false,
+              canDragPiece: ({ piece }) =>
+                canPlay && piece.pieceType[0] === turn,
+              onPieceDrop: handlePieceDrop,
+              onSquareClick: handleSquareClick,
+            }}
+          />
+        </BoardFrame>
         {clock && (
           <ChessClock
             label={clockLabel(bottomColor)}
@@ -541,14 +543,16 @@ export function GameBoard() {
           </div>
         )}
 
-        <ReviewControls
-          shown={shown}
-          total={moves.length}
-          onNavigate={review}
-        />
+        <div className="bg-noyer self-center rounded-lg p-1">
+          <ReviewControls
+            shown={shown}
+            total={moves.length}
+            onNavigate={review}
+          />
+        </div>
       </div>
 
-      <div className="flex w-full flex-col gap-4 lg:w-80">
+      <div className="bg-noyer flex w-full flex-col gap-4 rounded-lg p-3 lg:w-80">
         <TurnIndicator
           indicator={turnIndicator({
             status,
