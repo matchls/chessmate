@@ -51,6 +51,10 @@ export const signInSchema = z.object({
   password: z.string().min(1, "Indique ton mot de passe."),
 });
 
+export const forgotPasswordSchema = z.object({ email: emailSchema });
+
+export const resetPasswordSchema = z.object({ password: passwordSchema });
+
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type SignInInput = z.infer<typeof signInSchema>;
 
@@ -79,6 +83,7 @@ const AUTH_ERRORS: Record<string, string> = {
   PASSWORD_TOO_SHORT: `Le mot de passe doit faire au moins ${PASSWORD_MIN} caractères.`,
   INVALID_USERNAME: "Ce pseudo n'est pas valide.",
   USERNAME_TOO_SHORT: `Le pseudo doit faire au moins ${USERNAME_MIN} caractères.`,
+  INVALID_TOKEN: "Ce lien n'est plus valable. Demande-en un nouveau.",
   USERNAME_TOO_LONG: `Le pseudo doit faire au plus ${USERNAME_MAX} caractères.`,
 };
 

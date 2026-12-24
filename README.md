@@ -51,6 +51,14 @@ pnpm db:migrate   # applique les migrations sur la base de développement
 Les comptes (Better Auth) demandent aussi `BETTER_AUTH_SECRET` dans `.env.local` (voir
 `.env.example` pour le générer).
 
+### E-mails
+
+La vérification d'adresse et le mot de passe oublié envoient un e-mail par
+[Resend](https://resend.com) (`RESEND_API_KEY`, côté serveur uniquement). Sans clé, rien n'est
+envoyé ; avec `pnpm dev`, le texte et son lien s'affichent dans le terminal. Tant qu'aucun domaine
+n'est vérifié chez Resend, les e-mails n'arrivent qu'à l'adresse du propriétaire du compte Resend.
+`EMAIL_FROM` change l'expéditeur.
+
 Pour modifier le schéma (`prisma/schema.prisma`) : `pnpm db:migrate --name <description>`
 crée la migration à committer avec le changement. Sur Vercel, les migrations sont appliquées
 au déploiement (`pnpm db:deploy`, dans `vercel-build`).

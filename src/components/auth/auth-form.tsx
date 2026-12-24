@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
+import { Field } from "@/components/auth/field";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,9 +13,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth/client";
-import { SIGN_IN_PATH, SIGN_UP_PATH, safeReturnPath } from "@/lib/auth/paths";
+import {
+  FORGOT_PASSWORD_PATH,
+  SIGN_IN_PATH,
+  SIGN_UP_PATH,
+  VERIFY_EMAIL_PATH,
+  safeReturnPath,
+} from "@/lib/auth/paths";
 import {
   authErrorMessage,
   fieldErrors,
@@ -52,6 +58,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         password: input.password,
         name: input.username,
         username: input.username,
+        callbackURL: VERIFY_EMAIL_PATH,
       }));
     } else {
       const input = signInSchema.parse(data);
@@ -131,6 +138,15 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             />
           </Field>
 
+          {!signUp && (
+            <Link
+              href={FORGOT_PASSWORD_PATH}
+              className="text-muted-foreground self-end text-sm underline underline-offset-4"
+            >
+              Mot de passe oublié ?
+            </Link>
+          )}
+
           {errors.form && (
             <p role="alert" className="text-destructive text-sm">
               {errors.form}
@@ -157,29 +173,5 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         </form>
       </CardContent>
     </Card>
-  );
-}
-
-function Field({
-  label,
-  name,
-  error,
-  children,
-}: {
-  label: string;
-  name: string;
-  error?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={name}>{label}</Label>
-      {children}
-      {error && (
-        <p id={`${name}-error`} className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

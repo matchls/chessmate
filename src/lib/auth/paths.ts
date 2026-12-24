@@ -3,6 +3,9 @@
 export const SIGN_IN_PATH = "/connexion";
 export const SIGN_UP_PATH = "/inscription";
 export const DEFAULT_AFTER_SIGN_IN = "/jouer";
+export const FORGOT_PASSWORD_PATH = "/mot-de-passe-oublie";
+export const RESET_PASSWORD_PATH = "/nouveau-mot-de-passe";
+export const VERIFY_EMAIL_PATH = "/verification-email";
 
 /** Adresse de connexion qui ramène ensuite à la page demandée. */
 export function signInRedirect(from: string): string {
