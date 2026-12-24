@@ -119,7 +119,7 @@ Chaque composant documente ses états : normal, survol, focus, désactivé, char
 
 - **Fond** (`/jouer`) : table en noyer vue du dessus (`TableBackdrop`,
   `public/illustrations/partie/table_noyer_dessus.webp`). Sur écran large (variante `wide:` :
-  paysage, au moins 1024×576), la table est entière : un carré de côté égal à la hauteur sous
+  format 4/3 ou plus large, au moins 1024×576), la table est entière : un carré de côté égal à la hauteur sous
   l'en-tête, centré, avec le bois prolongé sur les côtés (même image zoomée, floutée, assombrie).
   Le cadre de l'échiquier remplit la zone libre (28–88 % en largeur, 20–80 % en hauteur) et le
   panneau du coach se place à droite, sans couvrir la bougie ni la tasse. Ailleurs, l'image est

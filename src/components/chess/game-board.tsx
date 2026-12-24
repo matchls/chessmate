@@ -24,7 +24,14 @@ import { SecondChanceOffer } from "@/components/chess/second-chance-offer";
 import { ReviewControls } from "@/components/chess/review-controls";
 import { ChessClock } from "@/components/chess/chess-clock";
 import { BoardFrame } from "@/components/chess/board-frame";
-import { BOARD_THEME } from "@/lib/chess/board-theme";
+import {
+  BOARD_THEME,
+  CHECK,
+  LAST_MOVE,
+  SELECTED,
+  TARGET_CAPTURE,
+  TARGET_EMPTY,
+} from "@/lib/chess/board-theme";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCoach } from "@/hooks/use-coach";
@@ -92,21 +99,6 @@ import {
   coachSquareStyles,
   mergeSquareStyles,
 } from "@/lib/coach/overlay";
-
-const SELECTED: CSSProperties = { backgroundColor: "rgba(255, 213, 0, 0.5)" };
-const LAST_MOVE: CSSProperties = { backgroundColor: "rgba(255, 213, 0, 0.3)" };
-const CHECK: CSSProperties = {
-  background:
-    "radial-gradient(circle, rgba(220, 38, 38, 0.85) 0%, rgba(220, 38, 38, 0) 75%)",
-};
-const TARGET_EMPTY: CSSProperties = {
-  background:
-    "radial-gradient(circle, rgba(0, 0, 0, 0.2) 22%, transparent 24%)",
-};
-const TARGET_CAPTURE: CSSProperties = {
-  background:
-    "radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.2) 62%)",
-};
 
 const sideToColor = (side: Side): Color => (side === "white" ? "w" : "b");
 const opposite = (side: Side): Side => (side === "white" ? "black" : "white");
@@ -496,6 +488,21 @@ export function GameBoard() {
   const clockActive = (color: Color) =>
     !isOver && gate === "play" && clock?.turn === color;
 
+  // Rendered twice, one visible at a time: under the board, or in the side panel on wide screens
+  // where there is no room below the board.
+  const reviewBar = (className: string) =>
+    reviewing && (
+      <div
+        role="status"
+        className={`border-or bg-noyer-clair flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm ${className}`}
+      >
+        <span>{reviewLabel(sanHistory, shown)}</span>
+        <Button size="sm" onClick={() => review("last")}>
+          Retour au direct
+        </Button>
+      </div>
+    );
+
   return (
     <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
       {/* Wide screens: the frame fills the table's free zone, 28-88 % wide and 20-80 % high. */}
@@ -535,17 +542,7 @@ export function GameBoard() {
           />
         )}
 
-        {reviewing && (
-          <div
-            role="status"
-            className="border-or bg-noyer-clair flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm"
-          >
-            <span>{reviewLabel(sanHistory, shown)}</span>
-            <Button size="sm" onClick={() => review("last")}>
-              Retour au direct
-            </Button>
-          </div>
-        )}
+        {reviewBar("wide:hidden flex")}
 
         <div className="bg-noyer self-center rounded-lg p-1">
           <ReviewControls
@@ -557,7 +554,7 @@ export function GameBoard() {
       </div>
 
       {/* Wide screens: right of the free zone, narrower if the margin is small; scrolls alone. */}
-      <div className="bg-noyer wide:absolute wide:inset-y-4 wide:right-4 wide:w-[min(20rem,calc(50%-var(--table-side)*0.38-1.5rem))] wide:overflow-y-auto flex w-full flex-col gap-4 rounded-lg p-3 lg:w-80">
+      <div className="bg-noyer wide:absolute wide:inset-y-4 wide:right-4 wide:w-[min(20rem,calc(50%-var(--table-side)*0.38-1.5rem))] wide:overflow-y-auto wide:*:shrink-0 flex w-full flex-col gap-4 rounded-lg p-3 lg:w-80">
         <TurnIndicator
           indicator={turnIndicator({
             status,
@@ -565,6 +562,8 @@ export function GameBoard() {
             awaitingDecision: offer !== null,
           })}
         />
+
+        {reviewBar("wide:flex hidden")}
 
         <GameSaveNotice state={saveState} />
 

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COACH_COLOR } from "@/lib/coach/overlay";
-import { BOARD_THEME } from "./board-theme";
+import { BOARD_THEME, MARK_COLORS } from "./board-theme";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 const theme = JSON.stringify(BOARD_THEME);
@@ -34,11 +34,11 @@ function contrast(a: Rgb, b: Rgb) {
   return (high + 0.05) / (low + 0.05);
 }
 
-// Center of the check glow and legal-move dot, as drawn in game-board.tsx.
-const MARKS = {
-  check: "rgba(220, 38, 38, 0.85)",
-  coach: COACH_COLOR,
-  target: "rgba(0, 0, 0, 0.2)",
+const MARKS = { ...MARK_COLORS, coach: COACH_COLOR };
+
+const PREVIOUS_ALPHA: Record<string, number> = {
+  selected: 0.5,
+  lastMove: 0.3,
 };
 
 describe("BOARD_THEME", () => {
@@ -56,7 +56,11 @@ describe("BOARD_THEME", () => {
 
   it.each(Object.entries(MARKS))(
     "keeps the %s mark at least as visible as on the previous board",
-    (_, mark) => {
+    (name, mark) => {
+      // The yellow highlights were fainter on the previous board: compare with their old alpha.
+      const previousMark = PREVIOUS_ALPHA[name]
+        ? mark.replace(/[\d.]+\)$/, `${PREVIOUS_ALPHA[name]})`)
+        : mark;
       for (const [square, previous] of [
         ["or-100", "#f0d9b5"],
         ["or", "#b58863"],
@@ -64,7 +68,7 @@ describe("BOARD_THEME", () => {
         const now = token(square);
         const before = hex(previous);
         expect(contrast(over(mark, now), now)).toBeGreaterThanOrEqual(
-          contrast(over(mark, before), before),
+          contrast(over(previousMark, before), before),
         );
       }
     },
